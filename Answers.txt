@@ -1,0 +1,13 @@
+1. Varying score_threshold
+0.30 → Detects many cars, but also extra false boxes.
+0.60 → Cleaner results, but a few real cars get missed.
+0.90 → Very accurate boxes, but several cars disappear.
+Higher confidence = better precision but lower recall.
+
+2. Varying IoU threshold
+0.45 → Duplicate boxes get merged, usually one box per car.
+0.75 → More overlapping boxes stay, sometimes multiple on the same car.
+Lower IoU = fewer duplicates, higher IoU = more recall but less clean.
+
+3. Precision–Recall Trade-off
+Lower thresholds give more detections (good recall) but also more mistakes. Higher thresholds reduce mistakes (better precision) but miss some real objects. The IoU setting changes how strictly overlapping boxes are merged, which also shifts the balance between precision and recall.
